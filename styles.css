@@ -23,8 +23,14 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
+  max-width: 100%;
   margin: 0;
+  overflow-x: hidden;
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: Arial, sans-serif;
@@ -147,7 +153,6 @@ h1 {
   font-family: Georgia, serif;
   font-size: 1.4rem;
   text-align: center;
-  transform: rotate(-8deg);
 }
 
 .story {
@@ -182,7 +187,7 @@ h1 {
 
 .product-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   margin: 0;
   padding: 0;
@@ -224,11 +229,10 @@ h1 {
   font-weight: 700;
 }
 
-/* The hero can sit side by side once its content has enough room. */
+/* The hero and header switch layout when there is room. */
 @media (min-width: 42rem) {
   .site-header {
     flex-direction: row;
-    align-items: center;
     justify-content: space-between;
     text-align: left;
   }
@@ -277,20 +281,19 @@ h1 {
 
   .site-footer {
     flex-direction: row;
-    align-items: center;
     justify-content: space-between;
     text-align: left;
   }
 }
 
-/* Three cards fit when the content area is wide enough. */
+/* Use three cards once the grid has enough room. */
 @media (min-width: 60rem) {
   .product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* Add more breathing room on very wide screens. */
+/* Add more breathing room on wide screens. */
 @media (min-width: 78rem) {
   .site-header,
   .story,
